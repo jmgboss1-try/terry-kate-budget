@@ -101,12 +101,17 @@ export default function App(){
     return()=>window.removeEventListener('resize',check);
   },[]);
 
+  const txnsRef=useRef(null);
+  const catsRef=useRef(null);
+  const paysRef=useRef(null);
   const loadAll=async()=>{
     const [t,c,p]=await Promise.all([apiGet('txns'),apiGet('cats'),apiGet('pays')]);
-    if(t) setTxns(t); if(c) setCats(c); if(p) setPays(p);
+    if(t){const s=JSON.stringify(t);if(s!==txnsRef.current){txnsRef.current=s;setTxns(t);}}
+    if(c){const s=JSON.stringify(c);if(s!==catsRef.current){catsRef.current=s;setCats(c);}}
+    if(p){const s=JSON.stringify(p);if(s!==paysRef.current){paysRef.current=s;setPays(p);}}
     setLastSync(new Date());
   };
-  useEffect(()=>{ loadAll().then(()=>setLoading(false)); pollRef.current=setInterval(loadAll,10000); return()=>clearInterval(pollRef.current); },[]);
+  useEffect(()=>{ loadAll().then(()=>setLoading(false)); pollRef.current=setInterval(loadAll,30000); return()=>clearInterval(pollRef.current); },[]);
   useEffect(()=>{ if(!form) setForm(emptyForm(cats)); },[cats]);
 
   const sync=async()=>{ setSyncing(true); await loadAll(); setTimeout(()=>setSyncing(false),600); };
