@@ -111,7 +111,7 @@ export default function App(){
     if(p){const s=JSON.stringify(p);if(s!==paysRef.current){paysRef.current=s;setPays(p);}}
     setLastSync(new Date());
   };
-  useEffect(()=>{ loadAll().then(()=>setLoading(false)); pollRef.current=setInterval(loadAll,30000); return()=>clearInterval(pollRef.current); },[]);
+  useEffect(()=>{ loadAll().then(()=>setLoading(false)); pollRef.current=setInterval(loadAll,600000); return()=>clearInterval(pollRef.current); },[]);
   useEffect(()=>{ if(!form) setForm(emptyForm(cats)); },[cats]);
 
   const sync=async()=>{ setSyncing(true); await loadAll(); setTimeout(()=>setSyncing(false),600); };
