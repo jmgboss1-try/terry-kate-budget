@@ -50,8 +50,10 @@ function getWeeks(y,m,txns){
 }
 const emptyForm=(cats)=>({date:new Date().toISOString().slice(0,10),type:'지출',category:(cats['지출']||[])[0]||'식비',desc:'',pay:'신용카드',amount:''});
 
-async function apiGet(key){ try{ const r=await fetch(`/api/data?key=${key}`); const j=await r.json(); return j.data; }catch{ return null; } }
-async function apiSet(key,value){ try{ await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,value})}); return true; }catch{ return false; } }
+let warnedAt=0;
+function warnOnce(msg){ const now=Date.now(); if(now-warnedAt<60000) return; warnedAt=now; if(typeof window!=='undefined') window.alert(msg); }
+async function apiGet(key){ try{ const r=await fetch(`/api/data?key=${key}`); const j=await r.json(); if(!r.ok){ warnOnce('가계부 저장소에 연결하지 못했어요. 지금 보이는 내역이 최신이 아닐 수 있어요.'); return null; } return j.data; }catch{ return null; } }
+async function apiSet(key,value){ try{ const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,value})}); if(!r.ok) throw new Error(String(r.status)); return true; }catch{ warnOnce('저장 실패: 방금 입력한 내용이 서버에 저장되지 않았어요. 잠시 후 다시 시도해 주세요.'); return false; } }
 
 function exportCSV(txns){
   const header='날짜,구분,카테고리,내용,결제수단,금액,기록자';
