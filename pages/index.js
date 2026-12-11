@@ -17,7 +17,26 @@ const DEFAULT_CATS = {
 const DEFAULT_PAYS = ['신용카드','체크카드','현금','계좌이체','간편결제','-'];
 const PAY_COLORS = {'신용카드':'#A78BFA','체크카드':'#60A5FA','현금':'#FB923C','계좌이체':'#34D399','간편결제':'#F472B6','-':C.muted};
 const TYPE_C = {수입:C.income,지출:C.expense,'저축/투자':C.saving};
-const TYPE_ICON = {수입:'💰',지출:'💸','저축/투자':'🏦'};
+const TYPE_ICON = {수입:'income',지출:'expense','저축/투자':'saving'};
+const ICONS = {
+  income:(<><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></>),
+  expense:(<><path d="M12 21V9"/><path d="m6 13 6-6 6 6"/><path d="M4 3h16"/></>),
+  saving:(<><path d="m3 9 9-6 9 6"/><path d="M4 9v11"/><path d="M20 9v11"/><path d="M8 12v5"/><path d="M12 12v5"/><path d="M16 12v5"/><path d="M2 20h20"/></>),
+  card:(<><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></>),
+  cash:(<><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></>),
+  trend:(<><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></>),
+  calendar:(<><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></>),
+  dashboard:(<><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></>),
+  ledger:(<><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></>),
+  analysis:(<><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></>),
+  settings:(<><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></>),
+  download:(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></>),
+  folder:(<><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></>),
+  refresh:(<><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></>),
+  check:(<><path d="M20 6 9 17l-5-5"/></>),
+};
+const Icon=({name,size=16,color})=>(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color||'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline-block',verticalAlign:'-2px',flexShrink:0}} aria-hidden="true">{ICONS[name]||null}</svg>);
+const TypeIcon=({type,size=15})=>(<Icon name={TYPE_ICON[type]||'cash'} size={size}/>);
 const WEEK_DAYS = ['일','월','화','수','목','금','토'];
 const PIE_C = ['#A78BFA','#60A5FA','#FB923C','#34D399','#F472B6','#FBBF24','#818CF8','#F87171'];
 const fmt = n => (n||0).toLocaleString('ko-KR');
@@ -191,27 +210,27 @@ export default function App(){
         <div style={{maxWidth:700,margin:'0 auto',paddingBottom:80}}>
           <div style={{background:C.surf,borderBottom:`1px solid ${C.border}`,padding:'14px 20px',position:'sticky',top:0,zIndex:10,display:'flex',alignItems:'center',gap:10}}>
             <button onClick={()=>setShowSettings(false)} style={{background:'none',border:'none',fontSize:22,color:C.muted,padding:'0 4px',cursor:'pointer'}}>‹</button>
-            <span style={{fontSize:16,fontWeight:800}}>⚙️ 커스터마이징</span>
+            <span style={{fontSize:16,fontWeight:800,display:'flex',alignItems:'center',gap:6}}><Icon name="settings" size={16}/> 커스터마이징</span>
           </div>
           <div style={{padding:'16px 20px'}}>
             <Card style={{marginBottom:12}}>
-              <SectionTitle>☁️ 데이터 백업</SectionTitle>
+              <SectionTitle><Icon name="download" size={12}/> 데이터 백업</SectionTitle>
               <div style={{fontSize:12,color:C.muted,marginBottom:12}}>전체 거래내역을 CSV 파일로 저장해요. 한 달에 한 번 백업 추천!</div>
               <div style={{display:'flex',gap:10,alignItems:'center'}}>
                 <button onClick={()=>{exportCSV(txns);setExportDone(true);setTimeout(()=>setExportDone(false),2500);}}
                   style={{padding:'10px 18px',borderRadius:10,border:`1px solid ${exportDone?C.success:C.saving}`,background:exportDone?C.success+'22':C.saving+'22',color:exportDone?C.success:C.saving,fontSize:13,fontWeight:700,cursor:'pointer'}}>
-                  {exportDone?'✅ 다운로드 완료!':'📥 CSV 다운로드'}
+                  {exportDone?(<><Icon name="check" size={13}/> 다운로드 완료!</>):(<><Icon name="download" size={13}/> CSV 다운로드</>)}
                 </button>
                 <span style={{fontSize:11,color:C.muted}}>총 {txns.length}건 저장됨</span>
               </div>
             </Card>
             <Card style={{marginBottom:12}}>
-              <SectionTitle>📂 카테고리 관리</SectionTitle>
+              <SectionTitle><Icon name="folder" size={12}/> 카테고리 관리</SectionTitle>
               <div style={{display:'flex',gap:4,marginBottom:14,background:C.surf2,borderRadius:10,padding:3}}>
                 {['수입','지출','저축/투자'].map(t=>(
                   <button key={t} onClick={()=>setActiveType(t)}
                     style={{flex:1,padding:'7px 4px',borderRadius:7,border:'none',background:activeType===t?C.surf:'transparent',color:activeType===t?TYPE_C[t]:C.muted,fontSize:12,fontWeight:700,cursor:'pointer'}}>
-                    {TYPE_ICON[t]} {t}
+                    <TypeIcon type={t} size={13}/> {t}
                   </button>
                 ))}
               </div>
@@ -230,7 +249,7 @@ export default function App(){
               </div>
             </Card>
             <Card style={{marginBottom:16}}>
-              <SectionTitle>💳 결제수단 관리</SectionTitle>
+              <SectionTitle><Icon name="card" size={12}/> 결제수단 관리</SectionTitle>
               <div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:12}}>
                 {lPays.map(p=>(
                   <div key={p} style={{display:'flex',alignItems:'center',gap:4,background:(PAY_COLORS[p]||C.muted)+'22',border:`1px solid ${(PAY_COLORS[p]||C.muted)}44`,borderRadius:8,padding:'5px 10px'}}>
@@ -247,7 +266,7 @@ export default function App(){
             </Card>
             <button onClick={saveSettings}
               style={{width:'100%',padding:14,borderRadius:12,background:saved?C.success:`linear-gradient(135deg,${userColor},${userColor}BB)`,border:'none',color:'white',fontSize:15,fontWeight:800,cursor:'pointer'}}>
-              {saved?'✅ 저장 완료!':'💾 설정 저장'}
+              {saved?(<><Icon name="check" size={14}/> 저장 완료!</>):'설정 저장'}
             </button>
           </div>
         </div>
@@ -262,12 +281,12 @@ export default function App(){
       <div style={{background:C.bg,minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:24}}>
         <img src={PHOTO} style={{width:100,height:100,borderRadius:'50%',objectFit:'cover',marginBottom:18,border:'3px solid #2A3050',boxShadow:'0 0 32px rgba(77,166,255,0.3)'}} alt="family"/>
         <div style={{fontSize:30,fontWeight:900,color:C.text,marginBottom:6,letterSpacing:-1}}>Terry & Kate</div>
-        <div style={{fontSize:14,color:C.muted,marginBottom:48}}>함께 관리하는 우리의 돈 💑</div>
+        <div style={{fontSize:14,color:C.muted,marginBottom:48}}>함께 관리하는 우리의 돈</div>
         <div style={{width:'100%',maxWidth:360,display:'flex',flexDirection:'column',gap:14}}>
           {['나','배우자'].map(u=>(
             <button key={u} onClick={()=>{setUser(u);if(!form)setForm(emptyForm(cats));}}
               style={{background:C.surf,border:`2px solid ${u==='나'?C.me:C.partner}`,borderRadius:20,padding:'20px 24px',display:'flex',alignItems:'center',gap:16,cursor:'pointer',color:C.text,width:'100%',textAlign:'left'}}>
-              <div style={{width:54,height:54,borderRadius:'50%',background:(u==='나'?C.me:C.partner)+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:28,flexShrink:0}}>{u==='나'?'🧑':'👩'}</div>
+              <div style={{width:54,height:54,borderRadius:'50%',background:(u==='나'?C.me:C.partner)+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,fontWeight:900,color:u==='나'?C.me:C.partner,flexShrink:0}}>{u==='나'?'T':'K'}</div>
               <div>
                 <div style={{fontSize:18,fontWeight:800,color:u==='나'?C.me:C.partner}}>{u==='나'?'Terry':'Kate'}</div>
                 <div style={{fontSize:12,color:C.muted,marginTop:4}}>{u==='나'?'남편 계정으로 기록':'아내 계정으로 기록'}</div>
@@ -275,7 +294,7 @@ export default function App(){
             </button>
           ))}
         </div>
-        <div style={{fontSize:12,color:C.faint,marginTop:40,textAlign:'center',lineHeight:2.2}}>각자 기기에서 계정 선택 후 기록하면<br/>데이터가 실시간으로 공유됩니다 ☁️</div>
+        <div style={{fontSize:12,color:C.faint,marginTop:40,textAlign:'center',lineHeight:2.2}}>각자 기기에서 계정 선택 후 기록하면<br/>데이터가 실시간으로 공유됩니다</div>
       </div>
     </>
   );
@@ -311,7 +330,7 @@ export default function App(){
                 <div style={{fontSize:isMobile?10:11,fontWeight:isToday?900:400,textAlign:'center',marginBottom:1,color:isToday?'white':dow===0?C.expense:dow===6?C.saving:C.text,background:isToday?userColor:'transparent',borderRadius:isToday?4:0,padding:isToday?'0 2px':0}}>{day}</div>
                 {expAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.expense,textAlign:'center',lineHeight:1.4}}>-{fmtShort(expAmt)}</div>}
                 {incAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.income,textAlign:'center',lineHeight:1.4}}>+{fmtShort(incAmt)}</div>}
-                {savAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.saving,textAlign:'center',lineHeight:1.4}}>🏦{fmtShort(savAmt)}</div>}
+                {savAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.saving,textAlign:'center',lineHeight:1.4}}>{fmtShort(savAmt)}</div>}
                 <div style={{display:'flex',justifyContent:'center',gap:2,marginTop:1}}>
                   {meHas&&<div style={{width:3,height:3,borderRadius:'50%',background:C.me}}/>}
                   {pHas&&<div style={{width:3,height:3,borderRadius:'50%',background:C.partner}}/>}
@@ -374,7 +393,7 @@ export default function App(){
             <div style={{display:'flex',gap:10,fontSize:10,flexWrap:'wrap'}}>
               {w.income>0&&<span style={{color:C.income}}>↑{fmt(w.income)}</span>}
               {w.expense>0&&<span style={{color:C.expense}}>↓{fmt(w.expense)}</span>}
-              {w.saving>0&&<span style={{color:C.saving}}>🏦{fmt(w.saving)}</span>}
+              {w.saving>0&&<span style={{color:C.saving}}>저축 ₩{fmt(w.saving)}</span>}
               <div style={{marginLeft:'auto',display:'flex',gap:6}}>
                 {w.me.length>0&&<span style={{color:C.me}}>● T {w.me.length}건</span>}
                 {w.partner.length>0&&<span style={{color:C.partner}}>● K {w.partner.length}건</span>}
@@ -472,12 +491,12 @@ export default function App(){
           <span style={{color:C.border}}>|</span>
           <span style={{fontSize:11,color:C.expense}}>↓₩{fmtShort(uExp)}</span>
           <span style={{color:C.border}}>|</span>
-          <span style={{fontSize:11,color:C.saving}}>🏦₩{fmtShort(uSav)}</span>
+          <span style={{fontSize:11,color:C.saving}}>저축 ₩{fmtShort(uSav)}</span>
         </div>
         {list.length===0?<div style={{textAlign:'center',padding:'32px 0',color:C.muted,fontSize:12}}>내역 없음</div>
           :list.map(t=>(
             <div key={t.id} style={{background:C.surf,borderRadius:12,border:`1px solid ${C.border}`,padding:'10px 13px',marginBottom:6,display:'flex',alignItems:'center',gap:10}}>
-              <div style={{width:34,height:34,borderRadius:10,background:TYPE_C[t.type]+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,flexShrink:0}}>{TYPE_ICON[t.type]}</div>
+              <div style={{width:34,height:34,borderRadius:10,background:TYPE_C[t.type]+'22',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,color:TYPE_C[t.type]}}><TypeIcon type={t.type} size={15}/></div>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.desc}</div>
                 <div style={{fontSize:10,color:C.muted,marginTop:2,display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
@@ -504,7 +523,7 @@ export default function App(){
       {/* 왼쪽: 캘린더 */}
       <div>
         <Card style={{marginBottom:12}}>
-          <SectionTitle>📅 월간 캘린더</SectionTitle>
+          <SectionTitle><Icon name="calendar" size={12}/> 월간 캘린더</SectionTitle>
           <CalendarGrid/>
         </Card>
         <DayDetail/>
@@ -521,11 +540,11 @@ export default function App(){
   const DesktopLedger=()=>(
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,alignItems:'start'}}>
       <div>
-        <div style={{fontSize:13,fontWeight:700,color:C.me,marginBottom:10}}>👤 Terry</div>
+        <div style={{fontSize:13,fontWeight:700,color:C.me,marginBottom:10,display:'flex',alignItems:'center',gap:6}}><span style={{width:8,height:8,borderRadius:'50%',background:C.me,display:'inline-block'}}/>Terry</div>
         <LedgerList targetUser="나"/>
       </div>
       <div>
-        <div style={{fontSize:13,fontWeight:700,color:C.partner,marginBottom:10}}>👤 Kate</div>
+        <div style={{fontSize:13,fontWeight:700,color:C.partner,marginBottom:10,display:'flex',alignItems:'center',gap:6}}><span style={{width:8,height:8,borderRadius:'50%',background:C.partner,display:'inline-block'}}/>Kate</div>
         <LedgerList targetUser="배우자"/>
       </div>
     </div>
@@ -540,7 +559,7 @@ export default function App(){
 
   // ── 모바일 탭 콘텐츠 ──────────────────────────────────────────
   const MobileContent=()=>{
-    const TABS=[{key:'dashboard',label:'📅 대시보드'},{key:'mine',label:`👤 ${userName}`},{key:'partner',label:`👤 ${partnerDisplay}`},{key:'analysis',label:'📊 분석'}];
+    const TABS=[{key:'dashboard',label:'대시보드'},{key:'mine',label:userName},{key:'partner',label:partnerDisplay},{key:'analysis',label:'분석'}];
     return(
       <>
         <div style={{display:'flex',gap:3,background:C.surf,borderRadius:12,padding:4,marginBottom:12,border:`1px solid ${C.border}`}}>
@@ -569,7 +588,7 @@ export default function App(){
 
   // ── PC 탭 콘텐츠 ──────────────────────────────────────────────
   const DesktopContent=()=>{
-    const TABS=[{key:'dashboard',label:'📅 대시보드'},{key:'ledger',label:'📒 가계부'},{key:'analysis',label:'📊 분석'}];
+    const TABS=[{key:'dashboard',label:'대시보드'},{key:'ledger',label:'가계부'},{key:'analysis',label:'분석'}];
     return(
       <>
         <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:`1px solid ${C.border}`,paddingBottom:0}}>
@@ -631,8 +650,8 @@ export default function App(){
                 ))}
               </div>
               {lastSync&&<span style={{fontSize:9,color:C.faint}}>{lastSync.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}</span>}
-              <button onClick={sync} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:12}}>🔄</button>
-              <button onClick={()=>setShowSettings(true)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:13}}>⚙️</button>
+              <button onClick={sync} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:12,display:'flex',alignItems:'center'}}><Icon name="refresh" size={14}/></button>
+              <button onClick={()=>setShowSettings(true)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:13,display:'flex',alignItems:'center'}}><Icon name="settings" size={14}/></button>
               <button onClick={()=>setUser(null)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:11}}>전환</button>
               {!isMobile&&(
                 <button onClick={()=>setShowForm(true)}
@@ -650,15 +669,15 @@ export default function App(){
             {/* KPI 카드 */}
             <div style={{display:'grid',gridTemplateColumns:isMobile?'repeat(3,1fr)':'repeat(6,1fr)',gap:isMobile?8:12,marginBottom:isMobile?12:20}}>
               {[
-                ['💰','수입',stats.income,C.income],
-                ['💸','지출',stats.expense,C.expense],
-                ['🏦','저축',stats.saving,C.saving],
-                ['💳','카드',filtered.filter(t=>t.type==='지출'&&t.pay==='신용카드').reduce((s,t)=>s+t.amount,0),'#A78BFA'],
-                ['💵','현금',filtered.filter(t=>t.type==='지출'&&t.pay==='현금').reduce((s,t)=>s+t.amount,0),'#FB923C'],
-                ['📈','저축률',stats.income>0?Math.round(stats.saving/stats.income*100):0,C.saving,'%'],
+                ['income','수입',stats.income,C.income],
+                ['expense','지출',stats.expense,C.expense],
+                ['saving','저축',stats.saving,C.saving],
+                ['card','카드',filtered.filter(t=>t.type==='지출'&&t.pay==='신용카드').reduce((s,t)=>s+t.amount,0),'#A78BFA'],
+                ['cash','현금',filtered.filter(t=>t.type==='지출'&&t.pay==='현금').reduce((s,t)=>s+t.amount,0),'#FB923C'],
+                ['trend','저축률',stats.income>0?Math.round(stats.saving/stats.income*100):0,C.saving,'%'],
               ].map(([icon,lb,val,cl,unit])=>(
                 <div key={lb} style={{background:C.surf,borderRadius:12,border:`1px solid ${C.border}`,padding:isMobile?'10px':'14px 16px'}}>
-                  <div style={{fontSize:10,color:C.muted,fontWeight:600,marginBottom:4}}>{icon} {lb}</div>
+                  <div style={{fontSize:10,color:C.muted,fontWeight:600,marginBottom:4,display:'flex',alignItems:'center',gap:4}}><Icon name={icon} size={12}/>{lb}</div>
                   <div style={{fontSize:isMobile?12:16,fontWeight:800,color:cl,letterSpacing:-0.5}}>
                     {unit?`${val}${unit}`:`₩${isMobile?fmtShort(val):fmt(val)}`}
                   </div>
