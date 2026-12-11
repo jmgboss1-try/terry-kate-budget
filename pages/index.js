@@ -5,7 +5,7 @@ const PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQ
 
 const C = {
   bg:'#0D1117', surf:'#161B27', surf2:'#1E2538', surf3:'#252B40',
-  border:'#2A3050', text:'#E8EAF6', muted:'#6B7590', faint:'#9AA3B2', sub:'#A8B0C0',
+  border:'#2A3050', text:'#E8EAF6', muted:'#9AA3B2', faint:'#9AA3B2', sub:'#A8B0C0',
   income:'#00C896', expense:'#FF6B6B', saving:'#4DA6FF',
   me:'#4DA6FF', partner:'#FF7EB3', success:'#00C896',
 };
@@ -89,10 +89,10 @@ const Card=({children,style={}})=>(
   <div style={{background:C.surf,borderRadius:16,border:`1px solid ${C.border}`,padding:'16px 18px',...style}}>{children}</div>
 );
 const Tag=({text,color,small})=>(
-  <span style={{fontSize:small?9:10,fontWeight:700,padding:small?'1px 5px':'2px 7px',borderRadius:5,background:color+'22',color,whiteSpace:'nowrap'}}>{text}</span>
+  <span style={{fontSize:small?9:10,fontWeight:700,padding:small?'1px 5px':'2px 7px',borderRadius:5,background:color+'33',color,whiteSpace:'nowrap'}}>{text}</span>
 );
 const SectionTitle=({children})=>(
-  <div style={{fontSize:11,fontWeight:700,color:C.muted,textTransform:'uppercase',letterSpacing:1,marginBottom:10}}>{children}</div>
+  <div style={{fontSize:12,fontWeight:700,color:C.sub,textTransform:'uppercase',letterSpacing:1.2,marginBottom:12}}>{children}</div>
 );
 
 export default function App(){
@@ -184,19 +184,19 @@ export default function App(){
       <div style={{position:'fixed',inset:0,background:C.bg,zIndex:300,overflowY:'auto'}}>
         <div style={{maxWidth:700,margin:'0 auto',paddingBottom:80}}>
           <div style={{background:C.surf,borderBottom:`1px solid ${C.border}`,padding:'14px 20px',position:'sticky',top:0,zIndex:10,display:'flex',alignItems:'center',gap:10}}>
-            <button onClick={()=>setShowSettings(false)} style={{background:'none',border:'none',fontSize:22,color:C.muted,padding:'0 4px',cursor:'pointer'}}>‹</button>
+            <button onClick={()=>setShowSettings(false)} style={{background:'none',border:'none',fontSize:22,color:C.sub,padding:'4px 8px',cursor:'pointer'}}>‹</button>
             <span style={{fontSize:16,fontWeight:800,display:'flex',alignItems:'center',gap:6}}><Icon name="settings" size={16}/> 커스터마이징</span>
           </div>
           <div style={{padding:'16px 20px'}}>
             <Card style={{marginBottom:12}}>
               <SectionTitle><Icon name="download" size={12}/> 데이터 백업</SectionTitle>
-              <div style={{fontSize:12,color:C.muted,marginBottom:12}}>전체 거래내역을 CSV 파일로 저장해요. 한 달에 한 번 백업 추천!</div>
+              <div style={{fontSize:12,color:C.sub,marginBottom:12}}>전체 거래내역을 CSV 파일로 저장해요. 한 달에 한 번 백업 추천!</div>
               <div style={{display:'flex',gap:10,alignItems:'center'}}>
                 <button onClick={()=>{exportCSV(txns);setExportDone(true);setTimeout(()=>setExportDone(false),2500);}}
                   style={{padding:'10px 18px',borderRadius:10,border:`1px solid ${exportDone?C.success:C.saving}`,background:exportDone?C.success+'22':C.saving+'22',color:exportDone?C.success:C.saving,fontSize:13,fontWeight:700,cursor:'pointer'}}>
                   {exportDone?(<><Icon name="check" size={13}/> 다운로드 완료!</>):(<><Icon name="download" size={13}/> CSV 다운로드</>)}
                 </button>
-                <span style={{fontSize:11,color:C.muted}}>총 {txns.length}건 저장됨</span>
+                <span style={{fontSize:11,color:C.sub}}>총 {txns.length}건 저장됨</span>
               </div>
             </Card>
             <Card style={{marginBottom:12}}>
@@ -204,7 +204,7 @@ export default function App(){
               <div style={{display:'flex',gap:4,marginBottom:14,background:C.surf2,borderRadius:10,padding:3}}>
                 {['수입','지출','저축/투자'].map(t=>(
                   <button key={t} onClick={()=>setActiveType(t)}
-                    style={{flex:1,padding:'7px 4px',borderRadius:7,border:'none',background:activeType===t?C.surf:'transparent',color:activeType===t?TYPE_C[t]:C.muted,fontSize:12,fontWeight:700,cursor:'pointer'}}>
+                    style={{flex:1,padding:'7px 4px',borderRadius:7,border:'none',background:activeType===t?C.surf:'transparent',color:activeType===t?TYPE_C[t]:C.sub,fontSize:12,fontWeight:700,cursor:'pointer'}}>
                     <TypeIcon type={t} size={13}/> {t}
                   </button>
                 ))}
@@ -213,7 +213,7 @@ export default function App(){
                 {(lCats[activeType]||[]).map(cat=>(
                   <div key={cat} style={{display:'flex',alignItems:'center',gap:4,background:TYPE_C[activeType]+'22',border:`1px solid ${TYPE_C[activeType]}44`,borderRadius:8,padding:'5px 10px'}}>
                     <span style={{fontSize:12,color:TYPE_C[activeType],fontWeight:600}}>{cat}</span>
-                    <button onClick={()=>removeCat(activeType,cat)} style={{background:'none',border:'none',color:C.muted,fontSize:16,lineHeight:1,padding:0,cursor:'pointer'}}>×</button>
+                    <button onClick={()=>removeCat(activeType,cat)} style={{background:'none',border:'none',color:C.sub,fontSize:18,lineHeight:1,padding:0,cursor:'pointer'}}>×</button>
                   </div>
                 ))}
               </div>
@@ -229,7 +229,7 @@ export default function App(){
                 {lPays.map(p=>(
                   <div key={p} style={{display:'flex',alignItems:'center',gap:4,background:(PAY_COLORS[p]||C.muted)+'22',border:`1px solid ${(PAY_COLORS[p]||C.muted)}44`,borderRadius:8,padding:'5px 10px'}}>
                     <span style={{fontSize:12,color:PAY_COLORS[p]||C.text,fontWeight:600}}>{p}</span>
-                    {p!=='-'&&<button onClick={()=>removePay(p)} style={{background:'none',border:'none',color:C.muted,fontSize:16,lineHeight:1,padding:0,cursor:'pointer'}}>×</button>}
+                    {p!=='-'&&<button onClick={()=>removePay(p)} style={{background:'none',border:'none',color:C.sub,fontSize:18,lineHeight:1,padding:0,cursor:'pointer'}}>×</button>}
                   </div>
                 ))}
               </div>
@@ -277,7 +277,7 @@ export default function App(){
     </>
   );
 
-  if(!form) return <div style={{background:C.bg,minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',color:C.muted}}>불러오는 중...</div>;
+  if(!form) return <div style={{background:C.bg,minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',color:C.sub}}>불러오는 중...</div>;
 
   // ── 캘린더 컴포넌트 ────────────────────────────────────────────
   const CalendarGrid=()=>{
@@ -287,7 +287,7 @@ export default function App(){
       <div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',marginBottom:4}}>
           {WEEK_DAYS.map((d,i)=>(
-            <div key={d} style={{textAlign:'center',fontSize:10,fontWeight:700,color:i===0?C.expense:i===6?C.saving:C.muted,padding:'2px 0'}}>{d}</div>
+            <div key={d} style={{textAlign:'center',fontSize:11,fontWeight:700,color:i===0?C.expense:i===6?C.saving:C.sub,padding:'2px 0'}}>{d}</div>
           ))}
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:2}}>
@@ -305,10 +305,10 @@ export default function App(){
             return(
               <div key={i} onClick={()=>setSelDay(isSel?null:day)}
                 style={{minHeight:isMobile?50:58,borderRadius:8,padding:'3px 2px',cursor:'pointer',background:isSel?C.surf2:'transparent',border:`1px solid ${isSel?C.border:'transparent'}`,transition:'background 0.15s'}}>
-                <div style={{fontSize:isMobile?10:11,fontWeight:isToday?900:400,textAlign:'center',marginBottom:1,color:isToday?'white':dow===0?C.expense:dow===6?C.saving:C.text,background:isToday?userColor:'transparent',borderRadius:isToday?4:0,padding:isToday?'0 2px':0}}>{day}</div>
-                {expAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.expense,textAlign:'center',lineHeight:1.4}}>-{fmtShort(expAmt)}</div>}
-                {incAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.income,textAlign:'center',lineHeight:1.4}}>+{fmtShort(incAmt)}</div>}
-                {savAmt>0&&<div style={{fontSize:isMobile?7:8,color:C.saving,textAlign:'center',lineHeight:1.4}}>{fmtShort(savAmt)}</div>}
+                <div style={{fontSize:isMobile?11:12,fontWeight:isToday?900:400,textAlign:'center',marginBottom:1,color:isToday?'white':dow===0?C.expense:dow===6?C.saving:C.text,background:isToday?userColor:'transparent',borderRadius:isToday?4:0,padding:isToday?'0 2px':0}}>{day}</div>
+                {expAmt>0&&<div style={{fontSize:isMobile?8:9,color:C.expense,textAlign:'center',lineHeight:1.4}}>-{fmtShort(expAmt)}</div>}
+                {incAmt>0&&<div style={{fontSize:isMobile?8:9,color:C.income,textAlign:'center',lineHeight:1.4}}>+{fmtShort(incAmt)}</div>}
+                {savAmt>0&&<div style={{fontSize:isMobile?8:9,color:C.saving,textAlign:'center',lineHeight:1.4}}>{fmtShort(savAmt)}</div>}
                 <div style={{display:'flex',justifyContent:'center',gap:2,marginTop:1}}>
                   {meHas&&<div style={{width:3,height:3,borderRadius:'50%',background:C.me}}/>}
                   {pHas&&<div style={{width:3,height:3,borderRadius:'50%',background:C.partner}}/>}
@@ -319,9 +319,9 @@ export default function App(){
         </div>
         <div style={{display:'flex',gap:12,justifyContent:'center',marginTop:10,flexWrap:'wrap'}}>
           {[[C.income,'수입'],[C.expense,'지출'],[C.saving,'저축']].map(([cl,lb])=>(
-            <span key={lb} style={{fontSize:10,color:C.muted}}><span style={{color:cl}}>●</span> {lb}</span>
+            <span key={lb} style={{fontSize:11,color:C.sub}}><span style={{color:cl}}>●</span> {lb}</span>
           ))}
-          <span style={{fontSize:10,color:C.muted}}><span style={{color:C.me}}>●</span> Terry / <span style={{color:C.partner}}>●</span> Kate</span>
+          <span style={{fontSize:11,color:C.sub}}><span style={{color:C.me}}>●</span> Terry / <span style={{color:C.partner}}>●</span> Kate</span>
         </div>
       </div>
     );
@@ -333,16 +333,16 @@ export default function App(){
       <Card style={{marginTop:10}}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10}}>
           <div style={{fontSize:13,fontWeight:700}}>{month}월 {selDay}일</div>
-          <button onClick={()=>setSelDay(null)} style={{background:'none',border:'none',cursor:'pointer',color:C.muted,fontSize:16}}>✕</button>
+          <button onClick={()=>setSelDay(null)} style={{background:'none',border:'none',cursor:'pointer',color:C.sub,fontSize:16,padding:'4px 8px'}}>✕</button>
         </div>
         {(dayMap[selDay]||[]).length===0
-          ?<div style={{color:C.muted,fontSize:12,textAlign:'center',padding:'10px 0'}}>내역 없음</div>
+          ?<div style={{color:C.sub,fontSize:13,textAlign:'center',padding:'16px 0'}}>내역 없음</div>
           :(dayMap[selDay]||[]).map(t=>(
             <div key={t.id} style={{display:'flex',alignItems:'center',gap:8,padding:'7px 0',borderBottom:`1px solid ${C.border}`}}>
               <div style={{width:6,height:6,borderRadius:'50%',background:t.user==='나'?C.me:C.partner,flexShrink:0}}/>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.desc}</div>
-                <div style={{fontSize:10,color:C.muted,display:'flex',gap:4,flexWrap:'wrap',marginTop:1}}>
+                <div style={{fontSize:11,color:C.sub,display:'flex',gap:4,flexWrap:'wrap',marginTop:1}}>
                   <Tag text={t.user==='나'?'Terry':'Kate'} color={t.user==='나'?C.me:C.partner} small/>
                   <Tag text={t.type} color={TYPE_C[t.type]} small/>
                   <span>{t.category}</span>
@@ -365,7 +365,7 @@ export default function App(){
         return(
           <div key={w.n} style={{padding:'9px 0',borderBottom:`1px solid ${C.border}`}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:3}}>
-              <span style={{fontSize:11,fontWeight:700}}>{w.n}주 <span style={{color:C.muted,fontWeight:400,fontSize:10}}>({w.label})</span></span>
+              <span style={{fontSize:11,fontWeight:700}}>{w.n}주 <span style={{color:C.sub,fontWeight:400,fontSize:10}}>({w.label})</span></span>
               <span style={{fontSize:12,fontWeight:800,color:net>=0?C.income:C.expense}}>{net>=0?'+':''}₩{fmt(Math.abs(net))}</span>
             </div>
             <div style={{display:'flex',gap:10,fontSize:10,flexWrap:'wrap'}}>
@@ -404,7 +404,7 @@ export default function App(){
                   <span style={{color:cl,fontWeight:700,fontSize:10}}>{lb}</span>
                   <span style={{color:C.partner,fontWeight:600}}>K ₩{fmtShort(pa)}</span>
                 </div>
-                <div style={{height:7,borderRadius:4,overflow:'hidden',display:'flex',background:C.surf2}}>
+                <div style={{height:8,borderRadius:4,overflow:'hidden',display:'flex',background:C.surf2}}>
                   <div style={{width:`${mePct}%`,background:C.me,transition:'width 0.5s'}}/>
                   <div style={{flex:1,background:C.partner}}/>
                 </div>
@@ -414,13 +414,13 @@ export default function App(){
         </Card>
         <Card>
           <SectionTitle>카테고리별 지출</SectionTitle>
-          {catData.length===0?<div style={{textAlign:'center',padding:'12px 0',color:C.muted,fontSize:12}}>내역 없음</div>
+          {catData.length===0?<div style={{textAlign:'center',padding:'12px 0',color:C.sub,fontSize:13}}>내역 없음</div>
             :catData.slice(0,compact?5:20).map(([name,val],i)=>(
               <div key={name} style={{marginBottom:7}}>
                 <div style={{display:'flex',justifyContent:'space-between',fontSize:11,marginBottom:2}}>
-                  <span>{name}</span><span style={{color:C.muted}}>₩{fmtShort(val)} {catTotal>0?`(${Math.round(val/catTotal*100)}%)`:''}</span>
+                  <span>{name}</span><span style={{color:C.sub,fontSize:12}}>₩{fmtShort(val)} {catTotal>0?`(${Math.round(val/catTotal*100)}%)`:''}</span>
                 </div>
-                <div style={{height:4,background:C.surf2,borderRadius:3,overflow:'hidden'}}>
+                <div style={{height:6,background:C.surf2,borderRadius:3,overflow:'hidden'}}>
                   <div style={{width:catTotal>0?`${val/catTotal*100}%`:'0%',height:'100%',background:PIE_C[i%PIE_C.length],borderRadius:3,transition:'width 0.5s'}}/>
                 </div>
               </div>
@@ -429,16 +429,16 @@ export default function App(){
         </Card>
         <Card>
           <SectionTitle>결제수단별 지출</SectionTitle>
-          {payData.length===0?<div style={{textAlign:'center',padding:'12px 0',color:C.muted,fontSize:12}}>내역 없음</div>
+          {payData.length===0?<div style={{textAlign:'center',padding:'12px 0',color:C.sub,fontSize:13}}>내역 없음</div>
             :payData.map(([name,val],i)=>{
               const pct=payTotal>0?Math.round(val/payTotal*100):0;
               const pc=PAY_COLORS[name]||PIE_C[i];
               return(
                 <div key={name} style={{marginBottom:7}}>
                   <div style={{display:'flex',justifyContent:'space-between',fontSize:11,marginBottom:2}}>
-                    <span style={{color:pc,fontWeight:600}}>{name}</span><span style={{color:C.muted}}>₩{fmtShort(val)} ({pct}%)</span>
+                    <span style={{color:pc,fontWeight:600}}>{name}</span><span style={{color:C.sub,fontSize:12}}>₩{fmtShort(val)} ({pct}%)</span>
                   </div>
-                  <div style={{height:4,background:C.surf2,borderRadius:3,overflow:'hidden'}}>
+                  <div style={{height:6,background:C.surf2,borderRadius:3,overflow:'hidden'}}>
                     <div style={{width:`${pct}%`,height:'100%',background:pc,borderRadius:3,transition:'width 0.5s'}}/>
                   </div>
                 </div>
@@ -471,13 +471,13 @@ export default function App(){
           <span style={{color:C.border}}>|</span>
           <span style={{fontSize:11,color:C.saving}}>저축 ₩{fmtShort(uSav)}</span>
         </div>
-        {list.length===0?<div style={{textAlign:'center',padding:'32px 0',color:C.muted,fontSize:12}}>내역 없음</div>
+        {list.length===0?<div style={{textAlign:'center',padding:'32px 0',color:C.sub,fontSize:13}}>내역 없음</div>
           :list.map(t=>(
             <div key={t.id} style={{background:C.surf,borderRadius:12,border:`1px solid ${C.border}`,padding:'10px 13px',marginBottom:6,display:'flex',alignItems:'center',gap:10}}>
-              <div style={{width:34,height:34,borderRadius:10,background:TYPE_C[t.type]+'22',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,color:TYPE_C[t.type]}}><TypeIcon type={t.type} size={15}/></div>
+              <div style={{width:34,height:34,borderRadius:10,background:TYPE_C[t.type]+'33',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,color:TYPE_C[t.type]}}><TypeIcon type={t.type} size={15}/></div>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.desc}</div>
-                <div style={{fontSize:10,color:C.muted,marginTop:2,display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
+                <div style={{fontSize:11,color:C.sub,marginTop:2,display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
                   <span>{t.date.slice(5)}</span>
                   <Tag text={t.type} color={TYPE_C[t.type]} small/>
                   <span>{t.category}</span>
@@ -486,7 +486,7 @@ export default function App(){
               </div>
               <div style={{textAlign:'right',flexShrink:0}}>
                 <div style={{fontSize:14,fontWeight:800,color:TYPE_C[t.type]}}>{t.type==='수입'?'+':'-'}₩{fmt(t.amount)}</div>
-                {isMe&&<button onClick={()=>delTxn(t.id)} style={{background:'none',border:'none',cursor:'pointer',color:C.muted,fontSize:10,marginTop:2}}>삭제</button>}
+                {isMe&&<button onClick={()=>delTxn(t.id)} style={{background:'none',border:'none',cursor:'pointer',color:C.sub,fontSize:11,marginTop:2,padding:'4px 6px'}}>삭제</button>}
               </div>
             </div>
           ))
@@ -543,7 +543,7 @@ export default function App(){
         <div style={{display:'flex',gap:3,background:C.surf,borderRadius:12,padding:4,marginBottom:12,border:`1px solid ${C.border}`}}>
           {TABS.map(({key,label})=>(
             <button key={key} onClick={()=>{setTab(key);setSelDay(null);}}
-              style={{flex:1,background:tab===key?C.surf2:'transparent',border:tab===key?`1px solid ${C.border}`:'1px solid transparent',borderRadius:8,padding:'7px 2px',color:tab===key?C.text:C.muted,fontSize:tab===key?10:9,fontWeight:tab===key?700:400,cursor:'pointer'}}>
+              style={{flex:1,background:tab===key?C.surf2:'transparent',border:tab===key?`1px solid ${C.border}`:'1px solid transparent',borderRadius:8,padding:'7px 2px',color:tab===key?C.text:C.sub,fontSize:tab===key?11:11,fontWeight:tab===key?700:400,cursor:'pointer'}}>
               {label}
             </button>
           ))}
@@ -572,7 +572,7 @@ export default function App(){
         <div style={{display:'flex',gap:4,marginBottom:16,borderBottom:`1px solid ${C.border}`,paddingBottom:0}}>
           {TABS.map(({key,label})=>(
             <button key={key} onClick={()=>setTab(key)}
-              style={{padding:'10px 20px',background:'none',border:'none',borderBottom:tab===key?`2px solid ${userColor}`:'2px solid transparent',color:tab===key?C.text:C.muted,fontSize:13,fontWeight:tab===key?700:400,cursor:'pointer',marginBottom:-1}}>
+              style={{padding:'10px 20px',background:'none',border:'none',borderBottom:tab===key?`2px solid ${userColor}`:'2px solid transparent',color:tab===key?C.text:C.sub,fontSize:13,fontWeight:tab===key?700:400,cursor:'pointer',marginBottom:-1}}>
               {label}
             </button>
           ))}
@@ -612,9 +612,9 @@ export default function App(){
                 <span style={{fontSize:10,fontWeight:700,padding:'2px 7px',borderRadius:5,background:userColor+'22',color:userColor}}>{userName}</span>
               </div>
               <div style={{display:'flex',alignItems:'center',gap:2,background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'3px 4px'}}>
-                <button onClick={prevMonth} style={{background:'none',border:'none',cursor:'pointer',color:C.muted,padding:'2px 7px',fontSize:14}}>‹</button>
+                <button onClick={prevMonth} style={{background:'none',border:'none',cursor:'pointer',color:C.sub,padding:'2px 7px',fontSize:16}}>‹</button>
                 <span style={{fontSize:13,fontWeight:700,minWidth:74,textAlign:'center'}}>{year}년 {month}월</span>
-                <button onClick={nextMonth} style={{background:'none',border:'none',cursor:'pointer',color:C.muted,padding:'2px 7px',fontSize:14}}>›</button>
+                <button onClick={nextMonth} style={{background:'none',border:'none',cursor:'pointer',color:C.sub,padding:'2px 7px',fontSize:16}}>›</button>
               </div>
             </div>
             {/* 오른쪽: 필터 + 버튼들 */}
@@ -622,14 +622,14 @@ export default function App(){
               <div style={{display:'flex',gap:3,background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:3}}>
                 {['전체','나','배우자'].map(m=>(
                   <button key={m} onClick={()=>setViewMode(m)}
-                    style={{padding:'4px 10px',borderRadius:7,border:'none',background:viewMode===m?C.surf:'transparent',color:viewMode===m?C.text:C.muted,fontSize:11,fontWeight:viewMode===m?700:400,cursor:'pointer'}}>
+                    style={{padding:'4px 10px',borderRadius:7,border:'none',background:viewMode===m?C.surf:'transparent',color:viewMode===m?C.text:C.sub,fontSize:11,fontWeight:viewMode===m?700:400,cursor:'pointer'}}>
                     {m==='나'?'Terry':m==='배우자'?'Kate':m}
                   </button>
                 ))}
               </div>
               {lastSync&&<span style={{fontSize:9,color:C.faint}}>{lastSync.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}</span>}
-              <button onClick={sync} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:12,display:'flex',alignItems:'center'}}><Icon name="refresh" size={14}/></button>
-              <button onClick={()=>setShowSettings(true)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:13,display:'flex',alignItems:'center'}}><Icon name="settings" size={14}/></button>
+              <button onClick={sync} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.sub,fontSize:12,display:'flex',alignItems:'center'}}><Icon name="refresh" size={14}/></button>
+              <button onClick={()=>setShowSettings(true)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.sub,fontSize:13,display:'flex',alignItems:'center'}}><Icon name="settings" size={14}/></button>
               <button onClick={()=>setUser(null)} style={{background:C.surf2,border:`1px solid ${C.border}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:C.muted,fontSize:11}}>전환</button>
               {!isMobile&&(
                 <button onClick={()=>setShowForm(true)}
@@ -642,7 +642,7 @@ export default function App(){
         </div>
 
         {loading
-          ?<div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'60vh',color:C.muted}}>불러오는 중...</div>
+          ?<div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'60vh',color:C.sub}}>불러오는 중...</div>
           :<div style={{maxWidth:1400,margin:'0 auto',padding:isMobile?'12px 14px':'20px 32px'}}>
             {/* KPI 카드 */}
             <div style={{display:'grid',gridTemplateColumns:isMobile?'repeat(3,1fr)':'repeat(6,1fr)',gap:isMobile?8:12,marginBottom:isMobile?12:20}}>
@@ -654,9 +654,9 @@ export default function App(){
                 ['cash','현금',filtered.filter(t=>t.type==='지출'&&t.pay==='현금').reduce((s,t)=>s+t.amount,0),'#FB923C'],
                 ['trend','저축률',stats.income>0?Math.round(stats.saving/stats.income*100):0,C.saving,'%'],
               ].map(([icon,lb,val,cl,unit])=>(
-                <div key={lb} style={{background:C.surf,borderRadius:12,border:`1px solid ${C.border}`,padding:isMobile?'10px':'14px 16px'}}>
-                  <div style={{fontSize:10,color:C.muted,fontWeight:600,marginBottom:4,display:'flex',alignItems:'center',gap:4}}><Icon name={icon} size={12}/>{lb}</div>
-                  <div style={{fontSize:isMobile?12:16,fontWeight:800,color:cl,letterSpacing:-0.5}}>
+                <div key={lb} style={{background:C.surf,borderRadius:16,border:`1px solid ${C.border}`,padding:isMobile?'10px':'14px 16px'}}>
+                  <div style={{fontSize:11,color:C.sub,fontWeight:600,marginBottom:4,display:'flex',alignItems:'center',gap:4}}><Icon name={icon} size={12}/>{lb}</div>
+                  <div style={{fontSize:isMobile?14:18,fontWeight:800,color:cl,letterSpacing:-0.5}}>
                     {unit?`${val}${unit}`:`₩${isMobile?fmtShort(val):fmt(val)}`}
                   </div>
                 </div>
@@ -681,24 +681,24 @@ export default function App(){
               style={{background:C.surf,borderRadius:isMobile?'22px 22px 0 0':'20px',padding:'24px 20px 36px',width:'100%',maxWidth:480,border:`1px solid ${C.border}`}}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
                 <div><div style={{fontSize:15,fontWeight:800}}>거래 추가</div><div style={{fontSize:11,color:userColor,marginTop:2}}>{userName} 기록</div></div>
-                <button onClick={()=>setShowForm(false)} style={{background:C.surf2,border:'none',borderRadius:8,padding:'5px 9px',fontSize:16,color:C.muted,cursor:'pointer'}}>✕</button>
+                <button onClick={()=>setShowForm(false)} style={{background:C.surf2,border:'none',borderRadius:8,padding:'5px 9px',fontSize:16,color:C.sub,cursor:'pointer'}}>✕</button>
               </div>
               <div style={{display:'flex',gap:6,marginBottom:12}}>
                 {['수입','지출','저축/투자'].map(t=>(
                   <button key={t} onClick={()=>setForm(f=>({...f,type:t,category:(cats[t]||[])[0]||''}))}
-                    style={{flex:1,padding:'9px 4px',borderRadius:10,border:`2px solid ${form.type===t?TYPE_C[t]:C.border}`,background:form.type===t?TYPE_C[t]+'22':'transparent',color:form.type===t?TYPE_C[t]:C.muted,fontSize:12,fontWeight:700,cursor:'pointer'}}>
+                    style={{flex:1,padding:'9px 4px',borderRadius:10,border:`2px solid ${form.type===t?TYPE_C[t]:C.border}`,background:form.type===t?TYPE_C[t]+'22':'transparent',color:form.type===t?TYPE_C[t]:C.sub,fontSize:12,fontWeight:700,cursor:'pointer'}}>
                     {t}
                   </button>
                 ))}
               </div>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:10}}>
                 <div>
-                  <div style={{fontSize:11,color:C.muted,marginBottom:4,fontWeight:600}}>날짜</div>
+                  <div style={{fontSize:11,color:C.sub,marginBottom:4,fontWeight:600}}>날짜</div>
                   <input type="date" value={form.date} onChange={e=>setForm(f=>({...f,date:e.target.value}))}
                     style={{width:'100%',background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px',color:C.text,fontSize:13}}/>
                 </div>
                 <div>
-                  <div style={{fontSize:11,color:C.muted,marginBottom:4,fontWeight:600}}>카테고리</div>
+                  <div style={{fontSize:11,color:C.sub,marginBottom:4,fontWeight:600}}>카테고리</div>
                   <select value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))}
                     style={{width:'100%',background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px',color:C.text,fontSize:13,cursor:'pointer'}}>
                     {(cats[form.type]||[]).map(c=><option key={c} value={c}>{c}</option>)}
@@ -706,18 +706,18 @@ export default function App(){
                 </div>
               </div>
               <div style={{marginBottom:10}}>
-                <div style={{fontSize:11,color:C.muted,marginBottom:4,fontWeight:600}}>내용</div>
+                <div style={{fontSize:11,color:C.sub,marginBottom:4,fontWeight:600}}>내용</div>
                 <input placeholder="거래 내용을 입력하세요" value={form.desc} onChange={e=>setForm(f=>({...f,desc:e.target.value}))}
                   style={{width:'100%',background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px 12px',color:C.text,fontSize:13}}/>
               </div>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:16}}>
                 <div>
-                  <div style={{fontSize:11,color:C.muted,marginBottom:4,fontWeight:600}}>금액 (원)</div>
+                  <div style={{fontSize:11,color:C.sub,marginBottom:4,fontWeight:600}}>금액 (원)</div>
                   <input type="number" placeholder="0" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}
                     style={{width:'100%',background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px 12px',color:C.text,fontSize:13}}/>
                 </div>
                 <div>
-                  <div style={{fontSize:11,color:C.muted,marginBottom:4,fontWeight:600}}>결제수단</div>
+                  <div style={{fontSize:11,color:C.sub,marginBottom:4,fontWeight:600}}>결제수단</div>
                   <select value={form.pay} onChange={e=>setForm(f=>({...f,pay:e.target.value}))}
                     style={{width:'100%',background:C.surf2,border:`1px solid ${C.border}`,borderRadius:10,padding:'10px',color:C.text,fontSize:13,cursor:'pointer'}}>
                     {pays.map(p=><option key={p} value={p}>{p}</option>)}
