@@ -5,7 +5,7 @@ const PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQ
 
 const C = {
   bg:'#0D1117', surf:'#161B27', surf2:'#1E2538', surf3:'#252B40',
-  border:'#2A3050', text:'#E8EAF6', muted:'#6B7590', faint:'#1A1F30',
+  border:'#2A3050', text:'#E8EAF6', muted:'#6B7590', faint:'#9AA3B2', sub:'#A8B0C0',
   income:'#00C896', expense:'#FF6B6B', saving:'#4DA6FF',
   me:'#4DA6FF', partner:'#FF7EB3', success:'#00C896',
 };
@@ -254,22 +254,25 @@ export default function App(){
     <>
       <Head><title>Terry & Kate 가계부</title></Head>
       <div style={{background:C.bg,minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:24}}>
-        <img src={PHOTO} style={{width:100,height:100,borderRadius:'50%',objectFit:'cover',marginBottom:18,border:'3px solid #2A3050',boxShadow:'0 0 32px rgba(77,166,255,0.3)'}} alt="family"/>
+       <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',flex:1,width:'100%'}}>
+        <img src={PHOTO} style={{width:80,height:80,borderRadius:'50%',objectFit:'cover',marginBottom:16,border:'3px solid #2A3050',boxShadow:'0 0 32px rgba(77,166,255,0.3)'}} alt="family"/>
         <div style={{fontSize:30,fontWeight:900,color:C.text,marginBottom:6,letterSpacing:-1}}>Terry & Kate</div>
-        <div style={{fontSize:14,color:C.muted,marginBottom:48}}>함께 관리하는 우리의 돈</div>
+        <div style={{fontSize:14,color:C.sub,marginBottom:48}}>함께 관리하는 우리의 돈</div>
         <div style={{width:'100%',maxWidth:360,display:'flex',flexDirection:'column',gap:14}}>
           {['나','배우자'].map(u=>(
             <button key={u} onClick={()=>{setUser(u);if(!form)setForm(emptyForm(cats));}}
               style={{background:C.surf,border:`2px solid ${u==='나'?C.me:C.partner}`,borderRadius:20,padding:'20px 24px',display:'flex',alignItems:'center',gap:16,cursor:'pointer',color:C.text,width:'100%',textAlign:'left'}}>
-              <div style={{width:54,height:54,borderRadius:'50%',background:(u==='나'?C.me:C.partner)+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,fontWeight:900,color:u==='나'?C.me:C.partner,flexShrink:0}}>{u==='나'?'T':'K'}</div>
-              <div>
+              <div style={{width:54,height:54,borderRadius:'50%',background:(u==='나'?C.me:C.partner)+'44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,fontWeight:900,color:u==='나'?C.me:C.partner,flexShrink:0}}>{u==='나'?'T':'K'}</div>
+              <div style={{flex:1}}>
                 <div style={{fontSize:18,fontWeight:800,color:u==='나'?C.me:C.partner}}>{u==='나'?'Terry':'Kate'}</div>
-                <div style={{fontSize:12,color:C.muted,marginTop:4}}>{u==='나'?'남편 계정으로 기록':'아내 계정으로 기록'}</div>
+                <div style={{fontSize:12,color:C.sub,marginTop:4}}>{u==='나'?'남편 계정으로 기록':'아내 계정으로 기록'}</div>
               </div>
+              <div style={{fontSize:22,color:C.sub,flexShrink:0,lineHeight:1}}>›</div>
             </button>
           ))}
         </div>
         <div style={{fontSize:12,color:C.faint,marginTop:40,textAlign:'center',lineHeight:2.2}}>각자 기기에서 계정 선택 후 기록하면<br/>데이터가 실시간으로 공유됩니다</div>
+       </div>
       </div>
     </>
   );
