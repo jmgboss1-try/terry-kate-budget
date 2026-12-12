@@ -1,54 +1,36 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  background: #0D1117;
-  color: #E8EAF6;
-  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
+  background: #14161a;
+  color: #ecebe6;
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
 }
 
-input, select, button {
-  font-family: inherit;
-  outline: none;
-}
+input, select, button { font-family: inherit; outline: none; }
+input[type=number] { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+input, select { color-scheme: dark; }
 
-button {
-  transition: opacity 0.15s, transform 0.15s;
-  cursor: pointer;
-}
+button { transition: opacity 0.15s; cursor: pointer; }
+button:active { opacity: 0.75; }
 
-button:active {
-  opacity: 0.75;
-  transform: scale(0.97);
-}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: #2c3039; border-radius: 2px; }
 
-::-webkit-scrollbar {
-  width: 3px;
-}
-::-webkit-scrollbar-thumb {
-  background: #2A3050;
-  border-radius: 4px;
-}
+select option { background: #22262e; color: #ecebe6; }
 
-select option {
-  background: #1E2538;
-  color: #E8EAF6;
-}
+/* 섹션 제목: "01 제목 ───" (부동산 계산기와 같은 스타일) */
+.fade { counter-reset: sec; }
+.sec { display: flex; align-items: center; gap: 10px; }
+.sec::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); color: #d9826f; font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+.sec::after { content: ''; flex: 1; height: 1px; background: #2c3039; }
 
-@keyframes slideUp {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 .fade { animation: fadeIn 0.25s ease; }
 .modal { animation: slideUp 0.3s cubic-bezier(0.34, 1.1, 0.64, 1); }
