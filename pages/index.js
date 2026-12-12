@@ -73,7 +73,32 @@ const emptyForm=(cats)=>({date:new Date().toISOString().slice(0,10),type:'지출
 let warnedAt=0;
 function warnOnce(msg){ const now=Date.now(); if(now-warnedAt<60000) return; warnedAt=now; if(typeof window!=='undefined') window.alert(msg); }
 async function apiGet(key){ try{ const r=await fetch(`/api/data?key=${key}`); const j=await r.json(); if(!r.ok){ warnOnce('가계부 저장소에 연결하지 못했어요. 지금 보이는 내역이 최신이 아닐 수 있어요.'); return null; } return j.data; }catch{ return null; } }
-async function apiSet(key,value){ try{ const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,value})}); if(!r.ok) throw new Error(String(r.status)); return true; }catch{ warnOnce('저장 실패: 방금 입력한 내용이 서버에 저장되지 않았어요. 잠시 후 다시 시도해 주세요.'); return false; } }
+// 저장 비밀번호: 처음 저장할 때 한 번 묻고 이 기기에 기억한다
+const KEY_LS='tk_write_key';
+let memKey=null;
+function getWriteKey(){ if(memKey!==null) return memKey; try{ memKey=localStorage.getItem(KEY_LS)||''; }catch{ memKey=''; } return memKey; }
+function setWriteKey(k){ memKey=k; try{ if(k) localStorage.setItem(KEY_LS,k); else localStorage.removeItem(KEY_LS); }catch{} }
+function postData(key,value,wk){ return fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json','X-Budget-Key':encodeURIComponent(wk)},body:JSON.stringify({key,value})}); }
+async function apiSet(key,value){
+  try{
+    let wk=getWriteKey();
+    let r=await postData(key,value,wk);
+    if(r.status===401){
+      // 다른 저장 요청이 그 사이 비밀번호를 받았으면 그걸로 다시 시도
+      if(getWriteKey()&&getWriteKey()!==wk){ wk=getWriteKey(); r=await postData(key,value,wk); }
+    }
+    if(r.status===401){
+      const input=window.prompt(wk?'저장 비밀번호가 맞지 않아요. 다시 입력해 주세요.':'저장하려면 가계부 비밀번호를 입력해 주세요. 이 기기에서는 한 번만 물어봐요.');
+      if(!input||!input.trim()){ setWriteKey(''); window.alert('비밀번호 없이 저장하지 않았어요.'); return false; }
+      wk=input.trim(); setWriteKey(wk);
+      r=await postData(key,value,wk);
+      if(r.status===401){ setWriteKey(''); window.alert('비밀번호가 맞지 않아 저장하지 못했어요.'); return false; }
+    }
+    if(r.status===503){ const j=await r.json().catch(()=>({})); if(j.error==='write key not configured'){ warnOnce('저장 잠금이 아직 설정되지 않아 저장할 수 없어요. 서버 설정(BUDGET_WRITE_KEY)을 확인해 주세요.'); return false; } }
+    if(!r.ok) throw new Error(String(r.status));
+    return true;
+  }catch{ warnOnce('저장 실패: 방금 입력한 내용이 서버에 저장되지 않았어요. 잠시 후 다시 시도해 주세요.'); return false; }
+}
 
 function exportCSV(txns){
   const header='날짜,구분,카테고리,내용,결제수단,금액,기록자';
